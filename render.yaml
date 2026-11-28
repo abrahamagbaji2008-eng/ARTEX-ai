@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: artex-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: deploy/render-neon
+    dockerContext: .
+    dockerfilePath: ./Dockerfile
+    dockerCommand: -addr :10000 -data /tmp/artex-data
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ARTEX_PG_DSN
+        sync: false
+      - key: ARTEX_SECRET_KEY
+        sync: false
+      - key: ARTEX_JWT_KEY_DIR
+        value: /tmp/artex-keys
+      - key: ARTEX_UNTRUSTED_BOUNDARY
+        value: "1"
